@@ -1,0 +1,10 @@
+.page[b-qfuw9rx9s5] {
+    margin-left: 0px;
+    flex-direction: column;
+}
+@media (min-width: 641px) {
+    .page[b-qfuw9rx9s5] {
+        flex-direction: row;
+    }
+
+}

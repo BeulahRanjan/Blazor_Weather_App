@@ -1,0 +1,69 @@
+﻿
+@page "/"
+@inject WeatherService WeatherService
+@using WeatherApp.Models
+@using WeatherApp.Services
+@using System.Globalization
+@using System.Text.Json;
+
+<link href="css/weather.css" rel="stylesheet" />
+
+
+<h3>Weather App</h3>
+
+<div class="app-container">
+    <!-- Input Section -->
+    <div class="input-section">
+        <input @bind="city" placeholder="City" class="form-control" />
+        <input @bind="state" placeholder="State" class="form-control mt-2" />
+        <input @bind="country" placeholder="Country" class="form-control mt-2" />
+        <button class="btn mt-2" @onclick="GetWeather">Get Weather</button>
+    </div>
+
+    <!-- Weather Output -->
+    @if (weather != null)
+    {
+        <div class="card">
+            <img src="@($"https://openweathermap.org/img/wn/{weather.Weather[0].Icon}@2x.png")" 
+                 alt="Weather icon" />
+
+            <div class="weather-details">
+                <p><strong>Location:</strong> @weather.Name</p>
+                <p><strong>State:</strong> @geoState</p>
+                <p><strong>Country:</strong> @geoCountry</p>
+                <p><strong>Temperature:</strong> @weather.Main.Temp °C</p>
+                <p><strong>Feels Like:</strong> @weather.Main.Feels_like °C</p>
+                <p><strong>Min Temp:</strong> @weather.Main.Temp_min °C</p>
+                <p><strong>Max Temp:</strong> @weather.Main.Temp_max °C</p>
+                <p><strong>Humidity:</strong> @weather.Main.Humidity %</p>
+                <p><strong>Wind Speed:</strong> @weather.Wind.Speed m/s</p>
+                <p><strong>Condition:</strong> @weather.Weather[0].Description</p>
+            </div>
+        </div>
+    }
+</div>
+
+
+
+@code {
+    string city = "";
+    string state = "";
+    string country = "";
+    WeatherResponse? weather;
+
+string geoState = "";
+string geoCountry = "";
+
+    private async Task GetWeather()
+    {
+        var geo = await WeatherService.GetCoordinates(city, state, country);
+        if (geo != null)
+        {
+              geoState = geo.State ?? "";
+              geoCountry = geo.Country ?? "";
+            Console.WriteLine(JsonSerializer.Serialize(geo.Country));
+
+            weather = await WeatherService.GetWeather(geo.Lat, geo.Lon);
+        }
+    }
+}

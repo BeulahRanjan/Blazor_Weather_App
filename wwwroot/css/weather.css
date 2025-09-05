@@ -1,0 +1,157 @@
+/* Reset & Body Styling */
+body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa, #ffffff); /* light sky gradient */
+    color: #333;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 2rem;
+}
+
+/* Layout Container */
+.app-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Input Section (Glassmorphism style too) */
+.input-section {
+    margin-top: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 20px;
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    width: 350px;
+}
+
+/* Adjust Weather Card width so it fits */
+
+/* Page Title */
+h3 {
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* Input & Button Styling */
+input.form-control {
+    width: 320px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    font-size: 1rem;
+    color: #333;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    outline: none;
+    margin-bottom: 0.8rem;
+    transition: all 0.3s ease-in-out;
+}
+
+input.form-control::placeholder {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+input.form-control:focus {
+    border-color: #3498db;
+    background: rgba(255, 255, 255, 0.85);
+    color: #000;
+}
+
+/* Button */
+button.btn {
+    width: 320px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, #e8eff5, #aed4ed);
+    color: black;
+    border: none;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease-in-out;
+}
+
+button.btn:hover {
+    background: linear-gradient(135deg, #7dc2ef, #3498db);
+    transform: translateY(-2px);
+}
+
+/* Weather Card (Glassmorphism) */
+.card {
+    background: linear-gradient(45deg, #f4f4f4,  rgb(196, 240, 255));
+    border-radius: 20px;
+    padding: 30px;
+    width: 700px; /* increased width for two-column layout */
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin-top: 20px;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Card Header */
+.card h4 {
+    margin-bottom: 1.2rem;
+    font-size: 1.8rem;
+    color: #2c3e50;
+}
+
+/* Weather Details Grid */
+.weather-details {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr ; /* 5 columns */
+    gap: 20px;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* Weather Info */
+.weather-details p {
+    font-size: 1rem;
+    color: #2c3e50;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.weather-details p:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* Weather Icon */
+.card img {
+    margin-left: 250px;
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 0 8px rgba(52, 152, 219, 0.5));
+    transition: transform 0.3s ease-in-out;
+}
+
+.card img:hover {
+    transform: scale(1.1);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
